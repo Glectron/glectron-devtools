@@ -16,6 +16,13 @@ namespace DevTools
         internal static event Action<Injector, Injector.InjectStatus>? InjectorStatusChanged;
         internal static event Action<Injector, string?>? InjectorTitleChanged;
 
+        // Since the 64-bit client became the default, the game runs as gmod_win64.exe
+        // while gmod.exe is only the 32-bit launcher stub.
+        private static readonly string[] GameProcessNames = ["gmod", "gmod_win64"];
+
+        private static IEnumerable<Process> GetGameProcesses() =>
+            GameProcessNames.SelectMany(Process.GetProcessesByName);
+
         private static Injector? CreateInjector(Process proc)
         {
             var injector = new Injector(proc);
@@ -54,7 +61,7 @@ namespace DevTools
         {
             Application.EnableVisualStyles();
 
-            foreach (var proc in Process.GetProcessesByName("gmod"))
+            foreach (var proc in GetGameProcesses())
             {
                 try
                 {
@@ -74,7 +81,7 @@ namespace DevTools
             {
                 while(true)
                 {
-                    var processes = Process.GetProcessesByName("gmod").Where((v) => !Injectors.ContainsKey(v.Id));
+                    var processes = GetGameProcesses().Where((v) => !Injectors.ContainsKey(v.Id));
                     foreach (var proc in processes)
                     {
                         try
