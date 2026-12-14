@@ -14,6 +14,11 @@ namespace DevTools
         {
             InitializeComponent();
 
+            // WinForms defaults to the stock application icon, so take ours from the executable.
+            var appIcon = System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath);
+            if (appIcon != null)
+                Icon = appIcon;
+
             browser = new()
             {
                 Dock = DockStyle.Fill,
