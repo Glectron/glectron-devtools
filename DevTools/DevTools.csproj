@@ -18,6 +18,7 @@
     <CefSharpAnyCpuSupport>false</CefSharpAnyCpuSupport>
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\icon.ico</ApplicationIcon>
   </PropertyGroup>
   
   <PropertyGroup Condition="'$(Platform)' == 'x86'">
